@@ -1,0 +1,56 @@
+# Edge reverse proxy.
+#   SITE_ADDRESS  e.g. "https://localhost:8443, https://192.168.1.20:8443"  (dev)  or  "lab.example.edu" (prod)
+#   CADDY_TLS     "internal" (dev, local CA) or an e-mail address for ACME/Let's Encrypt (prod)
+{
+	admin off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+(lab_routes) {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' wss: ws:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+		-Server
+	}
+
+	# Upload size guard at the edge (backend enforces MAX_UPLOAD_MB too)
+	request_body {
+		max_size 60MB
+	}
+
+	@api path /api/* /ws/*
+	handle @api {
+		reverse_proxy backend:8000 {
+			header_up X-Request-ID {http.request.uuid}
+			flush_interval -1
+		}
+	}
+
+	handle {
+		reverse_proxy frontend:8080
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}
+
+{$SITE_ADDRESS:https://localhost:8443} {
+	tls {$CADDY_TLS:internal}
+	import lab_routes
+}
+
+# Plain-HTTP origin for secure tunnels (Cloudflare Tunnel / Tailscale Serve).
+# Bound to 127.0.0.1 on the host by docker-compose - never exposed to the LAN.
+http://:8080 {
+	import lab_routes
+}
