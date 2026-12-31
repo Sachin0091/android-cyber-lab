@@ -65,7 +65,7 @@ Caddy's `tls internal` creates a private CA. Export it:
 3. Install the app:
    ```bash
    adb devices                                         # phone with USB debugging enabled
-   adb install -r dist/AndroidSecurityLab-1.0.0-debug.apk
+   adb install -r android-app/app/build/outputs/apk/debug/app-debug.apk
    ```
 4. Open **Android Security Lab** on the phone. Enter `https://<LAN-IP>:8443` and the code, then tap **Enroll this phone**.
 5. The phone appears under **Devices** with a green "Online" dot. Telemetry arrives every 20 s.

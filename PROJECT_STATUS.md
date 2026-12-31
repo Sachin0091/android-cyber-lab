@@ -5,7 +5,7 @@
 | # | Deliverable | State | Verified by |
 |---|---|---|---|
 | 1 | Android source (Kotlin/Compose, CameraX, MediaProjection, Photo Picker, SAF, typed FGS, WebRTC) | done | compiles, 17 unit tests, lint 0 errors |
-| 2 | Buildable APK | done | `dist/AndroidSecurityLab-1.0.0-{debug,release}.apk` + `SHA256SUMS`; manifest inspected with aapt2 |
+| 2 | Buildable APK | done | debug and release APKs build (not included in the repo); manifest inspected with aapt2 |
 | 3 | FastAPI backend (all required endpoints + extras) | done | 60 pytest |
 | 4 | React SOC dashboard (10 pages + login) | done | 7 vitest, strict typecheck, prod build, every page smoke-tested in a browser |
 | 5 | Docker deployment (Caddy, backend, frontend, Postgres, Redis; coturn + cloudflared profiles) | done | stack healthy on Colima arm64; DB/Redis not published |

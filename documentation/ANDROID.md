@@ -71,7 +71,7 @@ The APK bundles WebRTC native libraries for 4 ABIs (~45–55 MB). For a smaller 
 ## Install & connect
 
 ```bash
-adb install -r dist/AndroidSecurityLab-1.0.0-debug.apk
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb logcat -s Lab LabSocket SessionController LabSessionService WebRtcEngine CameraXCapturer
 ```
 

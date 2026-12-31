@@ -25,7 +25,6 @@ A university **Android cybersecurity monitoring & C2-simulation laboratory**. It
 | [`docker/`](docker), [`docker-compose.yml`](docker-compose.yml) | Caddy (HTTPS/WSS edge), backend, frontend, PostgreSQL, Redis, optional coturn + Cloudflare Tunnel |
 | [`scripts/`](scripts) | `setup.sh`, `start.sh`, `stop.sh`, `test-all.sh`, `caddy-root-ca.sh`, **`mock_device.py`** (protocol-exact phone simulator with WebRTC), **`e2e_test.py`** (39-check end-to-end test) |
 | [`documentation/`](documentation) | Installation, architecture, Android, remote access, Kali testing guide, MITRE mapping, university demo guide, API, testing |
-| [`dist/`](dist) | Prebuilt APKs (debug + release) |
 
 ## Quick start (MacBook Pro M2)
 
@@ -39,7 +38,7 @@ cd android-cyber-lab
 Open **https://localhost:8443** and sign in as `admin` with the password from `.env`. Under **Settings → Device authorization**, create an enrollment code. Install the APK on the phone:
 
 ```bash
-adb install -r dist/AndroidSecurityLab-1.0.0-debug.apk
+adb install -r android-app/app/build/outputs/apk/debug/app-debug.apk   # build it first, see documentation/ANDROID.md
 ```
 
 In the app, enter `https://<your-Mac-LAN-IP>:8443` and the enrollment code. See [documentation/INSTALLATION.md](documentation/INSTALLATION.md) for the full guide, including trusting the CA on the phone.
